@@ -1,0 +1,10 @@
+		
+	throw new Error('There was a huge error!');
+	
+
+
+	throw → JavaScript এ keyword, যেটা দিয়ে তুমি কোনো error বা exception ছুঁড়ে দিতে পারো।
+
+new Error('message') → একটা নতুন Error object তৈরি করে, যেখানে 'message' হলো error এর বর্ণনা।
+
+যখন এই লাইন execute হয়, তখন program থেমে যায় এবং সেই error উপরে propagate হয় (মানে catch না করলে পুরো app crash করবে)।

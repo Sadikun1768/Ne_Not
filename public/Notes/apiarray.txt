@@ -1,0 +1,25 @@
+api teke poro object ante 
+
+import getProducts from "@/lib/doc";
+
+export default async function Home() {
+  const products = await getProducts();
+
+  return (
+    <div>
+ 
+      <pre>{JSON.stringify(products, null, 2)}</pre>
+    </div>
+  );
+}
+avabe likhte hoi...……
+   tags:{product.tags.join( ", ")}
+
+array  k avabe likhte hbe….
+<li key={product.id}>
+  Title: {product.title} <br />
+  Category: {product.category} <br />
+  Stock: {product.stock} <br />
+  Tags: {product.tags.join(", ")}
+</li>
+list akare ante avabe ………...

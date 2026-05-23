@@ -1,0 +1,137 @@
+🔹 Metadata কি?
+
+::Metadata হলো ওয়েবসাইটের hidden তথ্য, যা browser আর search engine (Google) পড়ে।
+
+উদাহরণ:
+Page title
+Description
+Keywords
+Author
+
+Open Graph data
+
+📌 Next.js (App Router) এ Metadata কিভাবে দিবো?
+
+ধরি তুমি app/page.js ব্যবহার করতেছো।
+
+export const metadata = {
+  title: "My Website",
+  description: "This is my website description",
+}
+
+👉 এটা automatic <head> এ add হবে।
+
+🔹 Full Example
+export const metadata = {
+  title: "Sadikun Store",
+  description: "Best T-shirt Shop in Bangladesh",
+  keywords: ["tshirt", "bangladesh", "fashion"],
+  authors: [{ name: "Sadikun" }],
+}
+🔥 Dynamic Metadata
+
+যদি Dynamic Route ব্যবহার করো:
+
+export async function generateMetadata({ params }) {
+  return {
+    title: `Product ${params.id}`,
+    description: `Details of product ${params.id}`,
+  }
+}
+
+👉 এটা SEO এর জন্য খুব important।
+
+🌍 OG Image (Open Graph Image) কি?
+
+OG মানে Open Graph।
+
+যখন তুমি Facebook এ link share করো, তখন:
+
+Title
+
+Description
+
+Image
+
+দেখায়।
+
+এই system এসেছে Facebook থেকে।
+
+📌 OG Image সেট করার নিয়ম (Next.js)
+export const metadata = {
+  title: "Sadikun Store",
+  description: "Best T-shirt Shop",
+  openGraph: {
+    title: "Sadikun Store",
+    description: "Best T-shirt Shop in BD",
+    images: [
+      {
+        url: "https://example.com/og-image.jpg",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+}
+📏 OG Image Size কত হওয়া উচিত?
+
+Recommended Size:
+
+1200 x 630 px
+
+কারণ এইটা best work করে:
+
+Facebook
+
+Twitter
+
+LinkedIn
+
+🔥 Local Image ব্যবহার করলে
+
+public folder এ image রাখো:
+
+public/og-image.jpg
+
+তারপর:
+
+images: [
+  {
+    url: "/og-image.jpg",
+    width: 1200,
+    height: 630,
+  },
+]
+🔹 Twitter Card Add করতে চাইলে
+export const metadata = {
+  twitter: {
+    card: "summary_large_image",
+    title: "Sadikun Store",
+    description: "Best T-shirt Shop",
+    images: ["/og-image.jpg"],
+  },
+}
+🚀 Full Production Level Example
+export const metadata = {
+  metadataBase: new URL("https://sadikunstore.com"),
+  title: {
+    default: "Sadikun Store",
+    template: "%s | Sadikun Store",
+  },
+  description: "Best fashion brand in Bangladesh",
+  openGraph: {
+    title: "Sadikun Store",
+    description: "Best fashion brand in BD",
+    url: "https://sadikunstore.com",
+    siteName: "Sadikun Store",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+}

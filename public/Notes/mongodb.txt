@@ -1,0 +1,128 @@
+Mongo DB
+
+sadikun1768_db_user
+3IBG90DfOHuAUMAz
+
+
+mongobd shell commmand:::
+ show dbs
+use databasename
+
+show collections
+cls   ----{clear korar jonno}
+
+#database and collection ceate and document insert koar jonno:: 
+* use bookstore
+
+* db.Book.insertOne(
+  {
+    "id": 1,
+    "title": "red",
+    "address": "Mirpur"
+  }
+)
+*db.Pen.insertMany([
+  {
+    "_id" : 1,
+    "title": "blue",
+    "address": "Mirpur"
+  },
+  {
+      "_id" : 2,
+    "title": " Mascara",
+    "address": "Mirpur"
+  },
+  {
+     "_id" : 3,
+    "title": "Essence ",
+    "address": "Mirpur"
+  },
+ {
+     "_id" : 4,
+    "title": "Essence",
+    "address": "Mirpur"
+  }
+
+])
+
+#Find and Search Query:
+
+* db.Book.find()    [all product dekha jabe]
+ * db.Book.find({ "address": "Mirpur"})
+  * db.Book.findOne({ "address": "Mirpur"})  
+* db.Book.find({ "_id": 4},{"name": 4})
+
+
+*db.Book.find({ "title": { "$regex": "sarmin" } })
+
+*db.Book.find({"_id":2},{"name":"Mascara", "price":"2000"})
+# db.Book.find().limit(2)
+# db.Book.find().count()
+# db.Book.find().sort({ price: 1 })    // ascending
+# db.Book.find().sort({ price: -1 })   // descending
+# db.Book.find()
+# db.Pen.find({rating: { $gt: 4.2 } })   //mane 4.2 opre sob gulo kdekhabe
+# db.Pen.find({rating: { $lt: 4.2 } })   //mane 4.2 nece sob gulo kdekhabe
+# db.Pen.find({rating: { $lte: 4.7 } })   //mane 4.2 and ar cto er soman gulo kdekhabe
+# db.Pen.find({rating: { $gte: 4.7 } }) 
+# db.Pen.find({rating: { $lte: 4.7 } }) 
+
+# db.Pen.find({rating: {$gte: 2.7,$lte: 4.7}})   //mane er ceye boro and ar cceye cto dekhabe
+
+# db.Pen.find({ title: { $ne: "blue" } })   //mane ata bade sob title dekhabe
+# db.Pen.find({ title: { $eq: "blue" } })  //mane sudu atai idekhabe
+# db.Pen.find({ title: "blue", rating: { $gt: 2.0 } })
+
+# drop [delete korte caile]
+
+##Note:: operator use korar ketre $ use korte hbe
+
+###::
+যদি Compass ব্যবহার করো:
+Compass এ শুধু JSON array paste করবে, কোনো db.Pen.insertMany লিখবে না।
+উদাহরণ:
+
+json
+[
+  {
+    "_id": 1,
+    "title": "blue",
+    "address": "Mirpur"
+  },
+  {
+    "_id": 2,
+    "title": "Mascara",
+    "address": "Mirpur"
+  },
+  {
+    "_id": 3,
+    "title": "Essence",
+    "address": "Mirpur"
+  },
+  {
+    "_id": 4,
+    "title": "Essence",
+    "address": "Mirpur"
+  }
+]
+এটা paste করলে Compass এ একসাথে সব ডকুমেন্ট insert হবে।
+
+যদি Mongo shell (mongosh) ব্যবহার করো:
+তাহলে command আকারে লিখবে:
+
+js
+db.Pen.insertMany([
+  { _id: 1, title: "blue", address: "Mirpur" },
+  { _id: 2, title: "Mascara", address: "Mirpur" },
+  { _id: 3, title: "Essence", address: "Mirpur" },
+  { _id: 4, title: "Essence", address: "Mirpur" }
+])
+
+
+
+
+
+
+
+
+

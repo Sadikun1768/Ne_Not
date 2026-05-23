@@ -1,0 +1,6 @@
+SHADCN:::
+
+
+install:
+
+npx shadcn@latest add dialog

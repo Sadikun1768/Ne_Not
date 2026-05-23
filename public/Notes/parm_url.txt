@@ -1,0 +1,75 @@
+1. Server Component এ async ব্যবহার করুন
+jsx
+export default async function BlogPage({ params }) {
+  const { id } = await params;   // এখানে await দিতে হবে
+
+  return (
+    <div className="mt-4">
+      The blog id is: {id}
+    </div>
+  );
+}
+👉 এখন /blog/1 দিলে আউটপুট হবে:
+
+Code
+The blog id is: 1	
+
+
+
+
+
+2.যদি Client Component বানাতে চান
+Client Component এ params সরাসরি পাওয়া যায় না। তখন useParams() হুক ব্যবহার করতে হবে:
+
+jsx
+
+
+"use client";
+import { useParams } from "next/navigation";
+
+export default function BlogPage() {
+  const params = useParams();
+  const { id } = params;
+
+  return (
+    <div className="mt-4">
+      The blog id is: {id}
+    </div>
+  );
+}
+সংক্ষেপে
+Server Component → async function + await params
+
+Client Component → "use client" + useParams()
+
+
+
+
+
+
+
+
+3. Link দিয়ে পাঠানো::
+import Link from 'next/link';
+
+export default function Home() {
+  return (
+    <div>
+      {/* Query param দিয়ে */}
+      <Link href="/product?id=10">Product 10</Link>
+
+      {/* Dynamic route দিয়ে */}
+      <Link href="/product/10">Product 10</Link>
+    </div>
+  );
+}
+
+
+
+
+
+ সহজভাবে বললে:
+
+যদি URL এ ?id=5 দেন → query param দিয়ে ধরতে হবে।
+
+যদি URL এ /product/5 দেন → dynamic route দিয়ে ধরতে হবে।

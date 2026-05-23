@@ -1,0 +1,47 @@
+সঠিক কোড (Next.js / JS)
+export default async function getAllPosts() {
+  const res = await fetch("https://dummyjson.com/posts");
+  const data = await res.json();
+  return data;
+}
+🔥 এটা কি করছে?
+
+fetch() → API call করছে
+
+await → data আসা পর্যন্ত wait করছে
+
+.json() → JSON এ convert করছে
+
+return → data return করছে
+
+
+####Short Note ()
+
+fetch করলে async + await লাগবে
+res.json() না করলে data পাওয়া যাবে না
+
+সহজ উপায়: JSON.stringify
+এভাবে করলে প্রতিটি পোস্টের পুরো অবজেক্ট string আকারে দেখাবে:
+
+jsx
+{posts.map((post) => (
+  <li key={post.id}>
+    {JSON.stringify(post)}
+  </li>
+))}
+👉 এতে করে তুমি raw object দেখতে পাবে (title, body, tags, views, userId ইত্যাদি সব একসাথে)।
+
+
+সুন্দরভাবে property আলাদা করে দেখানো
+যদি প্রতিটি property আলাদা করে দেখাতে চাও:
+
+jsx
+{posts.map((post) => (
+  <li key={post.id}>
+    <p>Title: {post.title}</p>
+    <p>Body: {post.body}</p>
+    <p>Views: {post.views}</p>
+    <p>User ID: {post.userId}</p>
+    <p>Tags: {post.tags.join(", ")}</p>
+  </li>
+))}

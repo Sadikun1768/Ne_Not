@@ -1,0 +1,21 @@
+Font Awesome ইনস্টল করো (npm দিয়ে):
+
+bash
+npm install @fortawesome/fontawesome-free
+
+
+globals.css বা _app.js এ CSS ইমপোর্ট করো:
+যদি Tailwind ব্যবহার করো, তাহলে styles/globals.css ফাইলে নিচের লাইন যোগ করো:
+
+css
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+অথবা _app.js এ:
+
+jsx
+import "@fortawesome/fontawesome-free/css/all.min.css";
+আইকন ব্যবহার করো:
+এখন তোমার কোডে যেমন লিখেছো:
+
+jsx
+<i className="fa-solid fa-phone"></i>
+এটা কাজ করবে।

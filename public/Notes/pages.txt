@@ -1,0 +1,9 @@
+এখন Structure হবে
+Code
+app/
+  layout.jsx        ← RootLayout (Navbar + wrapper)
+  page.jsx          ← Homepage (/)
+  about/
+    page.jsx        ← About page (/about)
+  contact/
+    page.jsx        ← Contact page (/contact)

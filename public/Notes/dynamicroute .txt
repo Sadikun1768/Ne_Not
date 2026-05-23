@@ -1,0 +1,67 @@
+	Next.js এ dynamic route parameter দিয়ে ID পাঠানো খুবই সহজ। আমি ধাপে ধাপে কনসেপ্টটা বুঝিয়ে দিচ্ছি:
+
+1. Dynamic Route তৈরি করা
+Next.js এ ফাইল-ভিত্তিক routing হয়। যদি তুমি কোনো id parameter পাঠাতে চাও, তাহলে ফাইলের নাম square bracket দিয়ে লিখতে হবে।
+
+উদাহরণ:
+
+Code
+pages/product/[id].js
+এখানে [id] মানে হলো dynamic route parameter।
+
+2. Parameter Access করা
+Next.js এ parameter ধরার জন্য useRouter hook ব্যবহার করা যায়।
+
+jsx
+import { useRouter } from 'next/router';
+
+export default function ProductPage() {
+  const router = useRouter();
+  const { id } = router.query; // এখানে id পাওয়া যাবে
+
+  return (
+    <div>
+      <h1>Product ID: {id}</h1>
+    </div>
+  );
+}
+3. Link দিয়ে Parameter পাঠানো
+যখন তুমি অন্য পেজ থেকে এই route এ যেতে চাও, তখন Link component ব্যবহার করবে:
+
+jsx
+import Link from 'next/link';
+
+export default function Home() {
+  return (
+    <div>
+      <h2>Products</h2>
+      <Link href="/product/101">Product 101</Link>
+      <br />
+      <Link href="/product/202">Product 202</Link>
+    </div>
+  );
+}
+এখানে /product/101 এ গেলে id = 101 পাওয়া যাবে।
+
+4. Server Side Rendering এ Parameter ব্যবহার
+যদি তুমি getServerSideProps বা getStaticProps ব্যবহার করো, তাহলে parameter context.params থেকে পাওয়া যাবে।
+
+jsx
+export async function getServerSideProps(context) {
+  const { id } = context.params;
+
+  return {
+    props: {
+      productId: id,
+    },
+  };
+}
+✅ সংক্ষেপে কনসেপ্ট:
+
+[id].js → dynamic route
+
+router.query.id → parameter পাওয়া যায়
+
+<Link href="/product/123"> → parameter পাঠানো হয়
+
+context.params.id → server-side এ parameter পাওয়া যায়

@@ -1,0 +1,102 @@
+import Image from "next/image";
+import globe from "@/public/images/globe.svg"   [j image nibo sei image er nam dite hbe]
+
+
+    <Image
+       src="/globe.svg" 
+       alt="Globe Image" 
+       width={200}
+       height={500}
+     />
+
+
+3️⃣ External Image (CDN / URL)
+import Image from "next/image";
+
+export default function Home() {
+  return (
+    <Image 
+      src="https://via.placeholder.com/300x200" 
+      alt="External Image" 
+      width={300} 
+      height={200} 
+    />
+  );
+}
+
+
+## Extra step: next.config.js এ domain add করতে হবে:
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    domains: ['via.placeholder.com'],
+  },
+};
+
+module.exports = nextConfig;
+
+
+
+Form / API মাধ্যমে Image পাঠানো (Upload)
+
+যদি user থেকে image নেওয়া হয়:
+
+1️⃣ HTML Form:
+
+<form method="POST" encType="multipart/form-data">
+  <input type="file" name="image" />
+  <button type="submit">Upload</button>
+</form>
+
+2️⃣ API route (app/api/upload/route.js):
+
+import formidable from 'formidable';
+
+export const POST = async (req) => {
+  const form = new formidable.IncomingForm();
+  const data = await new Promise((resolve, reject) => {
+    form.parse(req, (err, fields, files) => {
+      if (err) reject(err);
+      resolve({ fields, files });
+    });
+  });
+
+  console.log(data.files.image); // এখানে file info পাওয়া যাবে
+  return new Response("Image uploaded!");
+};
+
+
+3️⃣ Responsive Images (fill + Tailwind)
+<div className="relative w-[400px] h-[400px]">
+  <Image
+    src="/images/banner.jpg"
+    alt="Banner"
+    fill
+    style={{ objectFit: "contain" }}
+  />
+</div>
+
+
+Parent div must be relative
+
+fill → image scales to parent
+
+objectFit: contain → keeps aspect ratio
+
+
+
+
+5️⃣ SVG Images Special Case
+
+.svg files are not optimized by next/image
+
+They are lightweight vector graphics
+
+You can also import as React component:
+
+
+
+import Globe from "@/public/images/globe.svg";
+
+<Globe className="w-40 h-40" />

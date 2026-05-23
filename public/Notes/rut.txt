@@ -1,0 +1,24 @@
+		
+	 <nav className="flex items-center justify-center font-sans dark:bg-black m-7">
+          <ul className="flex gap-4">
+            <li>
+              <link href="/">Home</link>
+            </li>
+            <li>
+              <link href="/about">About</link>
+            </li>
+            <li>
+              <link href="/contact">Contact</link>
+            </li>
+            <li> About </li>
+          </ul>
+        </nav>
+
+
+ 	    <li>
+              <Link prefetch={false} href="/contact">Contact</Link>
+            </li>
+
+	যদি তুমি prefetch={false} দাও, তাহলে Next.js ওই route আগে থেকে load করবে না।
+
+       শুধু যখন তুমি click করবে তখনই load হবে।
